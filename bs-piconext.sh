@@ -10,10 +10,15 @@ if [ -f ~/.bash_aliases ]; then
     source ~/.bash_aliases
 fi
 
+if [[ $# -ne 2 || $1 != --pf || -z $2 ]]; then
+    printf 'Usage: %s --pf <platform>. Supported platform = au, eu, eu2, sa, and us\n' "$0" >&2
+    exit 2
+fi
+
 EUI_FILE="eui-list.txt"
 MAX_ATTEMPTS=5
 
-INSTALLER_URL="https://raw.githubusercontent.com/garry-nm/migration-basics-station/refs/heads/main/installer-cups_v1.0.sh"
+INSTALLER_URL="https://raw.githubusercontent.com/garry-nm/migration-basics-station/refs/heads/main/installer-cups-${platform}_v1.0.sh"
 INSTALLER_FILE="/tmp/installer-cups_v1.0.sh"
 
 # Check EUI file
