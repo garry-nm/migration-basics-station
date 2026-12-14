@@ -15,6 +15,7 @@ if [[ $# -ne 2 || $1 != --pf || -z $2 ]]; then
     exit 2
 fi
 
+platform="$2"
 EUI_FILE="eui-list.txt"
 MAX_ATTEMPTS=5
 
