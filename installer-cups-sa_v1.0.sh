@@ -156,6 +156,12 @@ if [ "$install_rat" -eq 1 ]; then
     fi
 fi
 
+# --- Disable S30loracheck -------------------------------------
+if [ -f /etc/init.d/S30loracheck ]; then
+    log_action "Disabling S30loracheck"
+    mv /etc/init.d/S30loracheck /etc/init.d/disabled-S30loracheck
+fi
+
 # --- Restart ---------------------------------------------------
 log_action "Restarting services"
 $(ls /etc/init.d/S*lora) restart > /dev/null 2>&1
@@ -173,3 +179,7 @@ echo "Model:    $model"
 echo "PF:       Basics Station @ $platform"
 echo ""
 echo "Setup done."
+
+echo ""
+echo "Rebooting gateway"
+reboot
