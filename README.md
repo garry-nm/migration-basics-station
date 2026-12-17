@@ -4,7 +4,7 @@ Basics Stations migration for Browan Gempiconext and Multitech AP300 gateways.
 ### Instructions:
 1. Populate eui-list.txt with the list of gateway EUIs to be migrated. Do not mix both models.
 2. For Browan Gempiconext, run ./bs-piconext.sh --pf < platform >, where < platform > can be one of au, eu, eu2, sa, or us.
-3. For Multitech AP300, run ./bs-ap300.sh.
+3. For Multitech AP300, run ./bs-ap300.sh. Only eu2 platform is supported currently.
 
 ### Browan Gempiconext specifics:
 1. bs-piconext.sh script will loop through each gateway EUI listed in eui-list.txt.
