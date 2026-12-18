@@ -158,26 +158,26 @@ fi
 
 # --- Disable S30loracheck --------------------------------------
 if [ -f /etc/init.d/S30loracheck ]; then
-    log_action "Disabling S30loracheck"
+    echo "Disabling S30loracheck"
     mv /etc/init.d/S30loracheck /etc/init.d/disabled-S30loracheck
 fi
 
 # --- Disable S91ranmon -----------------------------------------
 if [ -f /etc/init.d/S91ranmon ]; then
-    log_action "Disabling S91ranmon"
+    echo "Disabling S91ranmon"
     mv /etc/init.d/S91ranmon /etc/init.d/disabled-S91ranmon
 fi
 
 # --- Disable S92ranproxy ---------------------------------------
 if [ -f /etc/init.d/S92ranproxy ]; then
-    log_action "Disabling S92ranproxy"
+    echo "Disabling S92ranproxy"
     mv /etc/init.d/S92ranproxy /etc/init.d/disabled-S92ranproxy
 fi
 
 # --- Remove Everynet monitoring cron job -----------------------
 if [ -f /var/spool/cron/crontabs/root ]; then
-    log_action "Removing Everynet monitoring cron job"
-    sed '/monitor_everynet.sh/d' /var/spool/cron/crontabs/root
+    echo "Removing Everynet monitoring cron job"
+    sed -i '/monitor_everynet.sh/d' /var/spool/cron/crontabs/root
 fi
 
 # --- Restart ---------------------------------------------------
